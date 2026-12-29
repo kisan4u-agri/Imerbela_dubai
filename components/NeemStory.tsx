@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect, useRef } from "react";
 import { Link, useI18n } from "./I18n";
 import { NeemArt, NeemDefs } from "./NeemArt";
 
@@ -10,23 +11,72 @@ const CHAPTERS = [
   ["Your ritual", "Shampoo, conditioner and serum that care for the scalp and help with dandruff and hair fall."],
 ] as const;
 
-/** From tree to bottle along a gold thread: four steps side by side on desktop, a compact list on phones. */
+const ease = (x: number) => { const v = Math.min(1, Math.max(0, x)); return v * v * (3 - 2 * v); };
+
+/**
+ * From tree to bottle along a gold thread. The story stays in place while you scroll and each step
+ * glides into the next. `--d` is how far a step is from being the current one; the CSS turns it into
+ * movement. People who asked for less motion, and very low screens, get the four steps as a plain list.
+ */
 export function NeemStory() {
   const { t } = useI18n();
+  const track = useRef<HTMLDivElement>(null);
+  const stage = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const box = track.current!, pin = stage.current!;
+    const steps = [...pin.querySelectorAll<HTMLElement>("li")];
+    const last = steps.length - 1;
+    let now = -1, frame = 0, before = 0;
+    const target = () => {
+      const room = box.offsetHeight - pin.offsetHeight;
+      const top = parseFloat(getComputedStyle(pin).top) || 0;
+      return room > 0 ? Math.min(1, Math.max(0, (top - box.getBoundingClientRect().top) / room)) * last : 0;
+    };
+    const draw = (time: number) => {
+      const goal = target();
+      // Follow the scroll position softly, so a mouse wheel's jumps turn into one even movement
+      const dt = before ? Math.min(50, time - before) : 16;
+      before = time;
+      now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt / 130));
+      const done = Math.abs(goal - now) < 0.001;
+      if (done) now = goal;
+      const step = Math.min(last, Math.floor(now));
+      const at = step + ease((now - step - 0.12) / 0.76);
+      steps.forEach((el, i) => el.style.setProperty("--d", (i - at).toFixed(4)));
+      pin.style.setProperty("--fill", (at / last).toFixed(4));
+      frame = done ? 0 : requestAnimationFrame(draw);
+      if (done) before = 0;
+    };
+    const wake = () => { frame ||= requestAnimationFrame(draw); };
+    wake();
+    addEventListener("scroll", wake, { passive: true });
+    addEventListener("resize", wake);
+    return () => { removeEventListener("scroll", wake); removeEventListener("resize", wake); cancelAnimationFrame(frame); };
+  }, []);
+
+  // Reached with the keyboard: bring the last step, which holds the button, into view
+  const showLast = () => {
+    const box = track.current!, pin = stage.current!;
+    if (box.offsetHeight > pin.offsetHeight && box.getBoundingClientRect().bottom > innerHeight + 2) box.scrollIntoView({ block: "end" });
+  };
+
   return (
     <section className="neem" id="neem">
       <NeemDefs />
-      <div className="wrap">
-        <header className="title"><span className="neem__word" aria-hidden>NEEM</span><h2>{t("The story of neem")}</h2><p>{t("From one small seed to your evening ritual.")}</p></header>
-        <ol>
-          {CHAPTERS.map(([name, text], i) => (
-            <li key={name}>
-              <div className="arch"><NeemArt step={i} /></div>
-              <div><h3>{t(name)}</h3><p>{t(text)}</p></div>
-            </li>
-          ))}
-        </ol>
-        <p className="neem__more"><Link href="/products?category=hair-care" className="btn btn--gold">{t("Shop neem care")}</Link></p>
+      <header className="wrap title"><span className="neem__word" aria-hidden>NEEM</span><h2>{t("The story of neem")}</h2><p>{t("From one small seed to your evening ritual.")}</p></header>
+      <div className="neem__track" ref={track}>
+        <div className="neem__stage" ref={stage}>
+          <ol className="wrap">
+            {CHAPTERS.map(([name, text], i) => (
+              <li key={name} style={{ "--d": i, "--i": i } as React.CSSProperties}>
+                <div className="arch"><NeemArt step={i} /></div>
+                <div className="neem__text"><h3>{t(name)}</h3><p>{t(text)}</p>{i === 3 && <Link href="/products?category=hair-care" className="btn btn--gold" onFocus={showLast}>{t("Shop neem care")}</Link>}</div>
+              </li>
+            ))}
+          </ol>
+          <div className="neem__thread" aria-hidden>{CHAPTERS.map(([name]) => <i key={name} />)}</div>
+        </div>
       </div>
     </section>
   );
