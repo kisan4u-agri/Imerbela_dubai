@@ -196,7 +196,7 @@ button { cursor: pointer; }
 /* The neem story while scrolling. --d is a step's distance from the current one: 0 is in view, 1 is one step away. */
 @media (prefers-reduced-motion: no-preference) and (min-height: 520px) {
   .neem { padding-block-end: 0; }
-  .neem__track { block-size: calc(100svh - var(--head) + 170svh); margin-block-start: -20px; }
+  .neem__track { block-size: calc(100svh - var(--head) + 210svh); margin-block-start: -20px; }
   .neem__stage { position: sticky; inset-block-start: var(--head); block-size: calc(100svh - var(--head)); }
   .neem ol.wrap { display: block; block-size: 100%; }
   .neem ol li { --far: max(var(--d), -1 * var(--d)); position: absolute; inset: 0; display: grid; grid-template: 1fr / minmax(0, 1.1fr) minmax(0, 1fr); gap: 80px; align-items: center; text-align: start; pointer-events: none; }
@@ -213,7 +213,7 @@ button { cursor: pointer; }
   .neem__thread i { position: relative; z-index: 1; inline-size: 12px; block-size: 12px; rotate: 45deg; background: var(--gold); outline: 4px solid var(--paper); }
 }
 @media (prefers-reduced-motion: no-preference) and (min-height: 520px) and (max-width: 859.98px) {
-  .neem__track { block-size: calc(100svh - var(--head) + 150svh); margin-block-start: 0; }
+  .neem__track { block-size: calc(100svh - var(--head) + 180svh); margin-block-start: 0; }
   .neem__stage { block-size: calc(100svh - var(--head) - 64px); }
   .neem ol li { grid-template: auto auto / 1fr; align-content: center; gap: 50px; justify-items: center; text-align: center; }
   .neem ol li .arch { block-size: min(380px, 100svh - var(--head) - 64px - 290px); }

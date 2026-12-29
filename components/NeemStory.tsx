@@ -47,11 +47,11 @@ export function NeemStory() {
       // Follow the scroll position softly, so a mouse wheel's jumps turn into one even movement
       const dt = before ? Math.min(50, time - before) : 16;
       before = time;
-      now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt / 130));
+      now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt / (rest === null ? 130 : 210)));
       const done = rest !== null && Math.abs(goal - now) < 0.001;
       if (done) now = goal;
       const step = Math.min(last, Math.floor(now));
-      const at = step + ease((now - step - 0.12) / 0.76);
+      const at = step + ease((now - step - 0.25) / 0.5);
       steps.forEach((el, i) => el.style.setProperty("--d", (i - at).toFixed(4)));
       pin.style.setProperty("--fill", (at / last).toFixed(4));
       frame = done ? 0 : requestAnimationFrame(draw);
