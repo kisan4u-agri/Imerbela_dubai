@@ -1,13 +1,8 @@
 node_modules/
 .next/
+out/
 next-env.d.ts
 *.tsbuildinfo
-.env
-.env.local
+.env*
 .DS_Store
 *.log
-
-# Uploads: product images added in the admin, and dealers' private documents
-storage/media/uploads/
-storage/private/
-demo-logins.txt

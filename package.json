@@ -1,25 +1,17 @@
 {
-  "name": "imerbela-dubai",
+  "name": "imerbela-dubai-static",
+  "version": "1.0.0",
   "private": true,
+  "type": "module",
   "packageManager": "pnpm@10.28.0",
-  "engines": {
-    "node": ">=22"
-  },
+  "engines": { "node": ">=22" },
   "scripts": {
-    "dev": "pnpm --parallel --filter @imerbela/web --filter @imerbela/dashboard dev",
-    "dev:web": "pnpm --filter @imerbela/web dev",
-    "dev:dashboard": "pnpm --filter @imerbela/dashboard dev",
-    "build": "pnpm -r build",
-    "typecheck": "pnpm -r typecheck",
-    "db:generate": "pnpm --filter @imerbela/db generate",
-    "db:migrate": "pnpm --filter @imerbela/db migrate",
-    "db:setup": "pnpm db:migrate && pnpm db:seed",
-    "admin:create": "pnpm --filter @imerbela/db admin:create",
-    "db:seed": "pnpm --filter @imerbela/db seed",
-    "demo:logins": "pnpm --filter @imerbela/db demo:logins",
-    "test:e2e": "node tests/e2e.cjs"
+    "dev": "next dev -p 3000",
+    "build": "next build",
+    "typecheck": "tsc --noEmit",
+    "test": "node tests/site.cjs",
+    "links": "node --experimental-strip-types scripts/links.ts"
   },
-  "devDependencies": {
-    "typescript": "5.9.3"
-  }
+  "dependencies": { "next": "16.4.6", "react": "19.3.1", "react-dom": "19.3.1" },
+  "devDependencies": { "@types/node": "22.20.5", "@types/react": "19.3.0", "@types/react-dom": "19.3.0", "typescript": "5.9.3" }
 }

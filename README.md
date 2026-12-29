@@ -1,50 +1,33 @@
-# Imerbela Dubai
+# Imerbela Dubai, static site
 
-Online store for Imerbela in the UAE, with two kinds of buyers: customers and approved dealers.
+A plain website: products, story, stores and contact, in English (`/`) and Arabic (`/ar`). Buying happens on Amazon and Noon. There is no server, database, login or admin.
 
-| App | Port | What it is |
-| --- | --- | --- |
-| `apps/web` | 3000 | Storefront. Separate phone and desktop designs, English and Arabic |
-| `apps/dashboard` | 3001 | Admin: orders, products, stock, dealer applications, invoices, settings |
+The full shop with bag, checkout, dealer accounts and admin is on the branch `claude/project-thread-5fm210`.
 
-`packages/db` holds the Prisma schema and seed, `packages/orders` the cart, checkout, stock and VAT rules, `packages/auth` sign-in.
+## Run and build
 
-## Run it locally
-
-You need Node 22, pnpm and PostgreSQL 16 (`docker compose up -d` starts one).
+You need Node 22 and pnpm.
 
 ```
-cp .env.example .env      # then set the two secrets
 pnpm install
-pnpm db:setup             # creates the tables and the starting catalogue
-pnpm demo:logins          # writes test logins to demo-logins.txt (not committed)
-pnpm dev
+pnpm dev          # http://localhost:3000
+pnpm build        # writes the finished site to out/, ready for any web host
+pnpm test         # checks the build: every page, links, search (needs Playwright)
+pnpm links        # lists missing Amazon and Noon links
 ```
 
-Emails and login codes are printed in the terminal until SMTP is set in `.env`.
+## Change the content
 
-## Customers and dealers
-
-- A product is sold to customers, dealers, or both. Each pack (variant) belongs to one side and has its own price, stock, pieces per pack and minimum order.
-- `variantAudienceFor` and `canBuy` in `packages/orders/src/buyer.ts` decide what a buyer can see and buy. Every storefront query and the checkout go through them.
-- A dealer applies at `/dealer/apply` with a trade licence. Approving in the admin turns on dealer packs and prices at once; suspending turns them off.
-- Licences are stored in `PRIVATE_DIR` and only open for signed-in admins.
-
-## Home page and theme
-
-- Settings > Home page in the admin changes the video, its stills, the texts in both languages, the four cards and the "How we started" block. Code defaults are in `packages/orders/src/home.ts`, files in `storage/media/site`.
-- Hero video: mp4 (H.264), 1920x1080 for desktop and 1080x1920 for phones, best under 10 MB, 40 MB at most. A sound button appears when the file has sound.
-- Stores in the admin fills the "Find us near you" row. With no visible store the row is hidden.
-- Colours, fonts and every page style are in `apps/web/app/globals.css`; change the variables at the top.
+| What | Where |
+| --- | --- |
+| Amazon and Noon links, products, sizes | `content/products.ts` |
+| Home page texts, cards, stores, contact details | `content/site.ts` |
+| Hero video and stills | `public/media/site/hero-*` (1920x1080 and 1080x1920, mp4, best under 10 MB) |
+| Product photos | `public/media/products` |
+| Colours and styles | `app/globals.css`, variables at the top |
 
 ## Before going live
 
-- The home page video is a stand-in and the stores are samples.
-
-- The AED prices in `packages/db/scripts/catalogue.ts` are placeholders.
-- Set the TRN, legal name, bank details and delivery fees in Settings, and write the policy pages.
-- Card payment is not connected. Customers pay cash on delivery; dealers can also pay by bank transfer.
-
-## Checks
-
-`pnpm typecheck`, `pnpm build`, and `pnpm test:e2e` (needs Playwright, a freshly seeded database and both apps running).
+- Fill in the shop links. A button without one says "Link coming soon".
+- Replace the sample stores and check the contact email in `content/site.ts`.
+- The hero video in this repository is a stand-in. The real one is not stored here because the repository is public.
