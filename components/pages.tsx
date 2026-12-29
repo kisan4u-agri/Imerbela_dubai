@@ -56,7 +56,7 @@ export function Origin({ page }: { page?: boolean }) {
   return (
     <section className="origin">
       <div className="wrap">
-        <div className="origin__img"><img src={ABOUT.image} alt="" loading={page ? undefined : "lazy"} /></div>
+        <div className="origin__img"><img src={ABOUT.image} width={1400} height={1100} alt="" loading={page ? undefined : "lazy"} /></div>
         <div>
           <H>{pick(lang, ABOUT.title, ABOUT.titleAr)}</H>
           <p>{pick(lang, ABOUT.text, ABOUT.textAr)}</p>

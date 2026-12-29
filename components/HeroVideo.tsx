@@ -1,6 +1,5 @@
 "use client";
 
-
 import { useEffect, useRef, useState } from "react";
 import { Link, useI18n } from "./I18n";
 import { PlayIcon, SoundIcon } from "./Icons";
@@ -11,6 +10,7 @@ type Props = { video: string; videoMobile: string; poster: string; posterMobile:
 export function HeroVideo({ video, videoMobile, poster, posterMobile, eyebrow, title, text, button, href }: Props) {
   const { t } = useI18n();
   const ref = useRef<HTMLVideoElement>(null);
+  const stopped = useRef(false);
   const [src, setSrc] = useState<string>();
   const [muted, setMuted] = useState(true);
   const [playing, setPlaying] = useState(false);
@@ -29,11 +29,19 @@ export function HeroVideo({ video, videoMobile, poster, posterMobile, eyebrow, t
     if (!v || !src) return;
     v.muted = true;
     v.load();
-    if (!matchMedia("(prefers-reduced-motion: reduce)").matches) v.play().catch(() => {});
+    if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    // Plays only while on screen, so the rest of the page scrolls freely. A pause by hand is kept.
+    const seen = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) v.pause();
+      else if (!stopped.current) v.play().catch(() => {});
+    });
+    seen.observe(v);
+    return () => seen.disconnect();
   }, [src]);
 
   function toggle() {
     const v = ref.current!;
+    stopped.current = !v.paused;
     if (v.paused) v.play().catch(() => {});
     else v.pause();
   }
