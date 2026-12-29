@@ -1,0 +1,32 @@
+{
+  "name": "@imerbela/db",
+  "version": "1.0.0",
+  "private": true,
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "scripts": {
+    "generate": "prisma generate",
+    "migrate": "dotenv -e ../../.env -- prisma migrate deploy",
+    "migrate:dev": "dotenv -e ../../.env -- prisma migrate dev",
+    "studio": "dotenv -e ../../.env -- prisma studio",
+    "admin:create": "dotenv -e ../../.env -- tsx scripts/create-admin.ts",
+    "postinstall": "prisma generate",
+    "typecheck": "tsc --noEmit",
+    "seed": "dotenv -e ../../.env -- tsx scripts/seed.ts",
+    "demo:logins": "dotenv -e ../../.env -- tsx scripts/demo-logins.ts"
+  },
+  "dependencies": {
+    "@prisma/client": "6.19.3",
+    "bcryptjs": "3.0.3"
+  },
+  "devDependencies": {
+    "@types/node": "22.20.5",
+    "dotenv-cli": "^11.0.0",
+    "prisma": "6.19.3",
+    "tsx": "4.23.15",
+    "typescript": "5.9.3"
+  }
+}

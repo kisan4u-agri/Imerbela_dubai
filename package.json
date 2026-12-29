@@ -1,0 +1,25 @@
+{
+  "name": "imerbela-dubai",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "dev": "pnpm --parallel --filter @imerbela/web --filter @imerbela/dashboard dev",
+    "dev:web": "pnpm --filter @imerbela/web dev",
+    "dev:dashboard": "pnpm --filter @imerbela/dashboard dev",
+    "build": "pnpm -r build",
+    "typecheck": "pnpm -r typecheck",
+    "db:generate": "pnpm --filter @imerbela/db generate",
+    "db:migrate": "pnpm --filter @imerbela/db migrate",
+    "db:setup": "pnpm db:migrate && pnpm db:seed",
+    "admin:create": "pnpm --filter @imerbela/db admin:create",
+    "db:seed": "pnpm --filter @imerbela/db seed",
+    "demo:logins": "pnpm --filter @imerbela/db demo:logins",
+    "test:e2e": "node tests/e2e.cjs"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
