@@ -65,7 +65,7 @@ async function checkout(page, method) {
     await guest.goto(`${WEB}/cart`);
     await guest.getByText("AED 177.00").first().waitFor(); // 2 x 59 + 39 + 20 delivery
     const id = await checkout(guest, "COD");
-    await guest.getByText("Thank you for your order").waitFor();
+    await guest.getByRole("heading", { name: "Thank you for your order" }).waitFor();
     assert.deepEqual({ nsh: await stock("NSH-300"), rh: await stock("RH60-1"), nbz: await stock("NBZ-1") }, { nsh: before.nsh - 2, rh: before.rh - 1, nbz: before.nbz - 1 });
     step("guest orders on a phone, stock drops, combo takes its parts");
     assert.equal((await (await ctx()).goto(guest.url().replace(/key=.*/, "key=x"))).status(), 404);
@@ -116,11 +116,11 @@ async function checkout(page, method) {
     await dealer.locator('input[aria-label*="Shampoo, 300 ml, case of 12"]').fill("3");
     await dealer.getByText("3 packs, AED 1,296.00").waitFor();
     await dealer.getByRole("button", { name: "Add all to bag" }).click(); await dealer.waitForURL(/\/cart/);
-    const dId = await checkout(dealer, "BANK_TRANSFER"); await dealer.getByText("Waiting for your transfer").waitFor();
+    const dId = await checkout(dealer, "BANK_TRANSFER"); await dealer.getByRole("heading", { name: "Waiting for your transfer" }).waitFor();
     assert.equal(await stock("NSH-300-D12"), packs - 3);
     await admin.goto(`${ADMIN}/orders/${dId}`); await admin.getByRole("button", { name: "Transfer received, confirm order" }).click(); await admin.getByText("Order marked confirmed").waitFor();
     assert.match(await admin.locator("h1").innerText(), /Paid/i);
-    await admin.getByRole("button", { name: "Generate invoice" }).click(); await admin.locator(".flash--ok").waitFor();
+    await admin.getByRole("button", { name: "Generate invoice" }).click(); await admin.locator(".flash--ok", { hasText: "nvoice" }).waitFor(); // the flash of the step before is still on the page
     await admin.goto(`${ADMIN}/invoice/${dId}`); const inv = await admin.innerText("main");
     assert.ok(inv.includes("100123456700003") && inv.includes("AED 61.71") && inv.includes(shop)); // 1296 * 5 / 105
     step("dealer orders from the sheet by bank transfer, admin confirms, VAT invoice is right");
@@ -144,6 +144,25 @@ async function checkout(page, method) {
     await h.goto(WEB); await h.getByRole("heading", { name: store }).waitFor();
     admin.once("dialog", (d) => d.accept()); await admin.getByText(store).click(); await admin.locator("details[open]").getByRole("button", { name: "Delete" }).click(); await admin.getByText("Store deleted.").waitFor();
     step("video plays, wishlist, headline and stores change from the admin");
+
+    // Back button and account
+    const back = (p) => p.getByRole("button", { name: "Back", exact: true }).click();
+    const k = await ctx();
+    await k.goto(WEB); assert.equal(await k.getByRole("button", { name: "Back", exact: true }).count(), 0);
+    await k.goto(`${WEB}/products`); await k.locator(".card__link").first().click(); await k.waitForURL(/products\/./); await back(k); await k.waitForURL(`${WEB}/products`);
+    const direct = await ctx(); await direct.goto(`${WEB}/products/neem-shampoo`); await back(direct); await direct.waitForURL(`${WEB}/products`);
+    await k.getByRole("link", { name: "Account", exact: true }).click(); await k.getByRole("heading", { name: "Browsing as guest" }).waitFor(); await k.locator("main").getByRole("link", { name: "Sign in" }).click();
+    await k.getByRole("button", { name: "Password", exact: true }).click(); await k.fill('[name="identifier"]', logins.customer.email); await k.fill('[name="password"]', logins.customer.password); await k.getByRole("button", { name: "Sign in", exact: true }).click();
+    await k.locator(".hello__stats").waitFor(); await back(k); await k.waitForURL(/account$|products$/); assert.ok(!k.url().includes("login"), "back never returns to the sign-in page");
+    const main = k.locator("main"); const area = `Area ${Date.now()}`;
+    await k.goto(`${WEB}/account/addresses`); await main.getByRole("button", { name: "Add address" }).click();
+    for (const [n, v] of Object.entries({ name: "Test Buyer", phone: "050 123 4567", line1: "Tower 2", area })) await k.fill(`main [name="${n}"]`, v);
+    await k.selectOption('main [name="emirateCode"]', "SHJ"); await main.getByRole("button", { name: "Save" }).click();
+    const box = k.locator("article", { hasText: area }); await box.waitFor();
+    const other = await ctx(); await signIn(other, "dealer"); await other.goto(`${WEB}/account/addresses`); assert.ok(!(await other.content()).includes(area));
+    await box.getByRole("button", { name: "Delete", exact: true }).click(); await box.getByRole("button", { name: "Delete address" }).click(); await box.waitFor({ state: "detached" });
+    for (const u of ["/account/orders", "/account/profile", "/wishlist"]) assert.equal((await k.goto(WEB + u)).status(), 200, u);
+    step("back button, guest account page, addresses, orders and profile");
 
     // Seeded logins, Arabic
     const c = await ctx(phone); await signIn(c, "customer"); assert.ok(!(await c.content()).includes("order sheet"));

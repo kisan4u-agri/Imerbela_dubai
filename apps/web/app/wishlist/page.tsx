@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { AccountShell } from "@/components/AccountShell";
 import { ProductCard } from "@/components/ProductCard";
 import { listProducts } from "@/lib/catalog";
 import { getI18n } from "@/lib/i18n";
@@ -14,9 +15,9 @@ export default async function WishlistPage() {
   const all = await listProducts(buyer);
   const products = ids.flatMap((id) => all.find((p) => p.id === id) ?? []);
   return (
-    <div className="wrap section">
+    <AccountShell active="wishlist">
       <h1>{t("Wishlist")}</h1>
-      {products.length ? <div className="grid">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div> : <div className="empty"><p>{t("Nothing saved yet. Tap the heart on a product to keep it here.")}</p><Link href="/products" className="btn btn--gold">{t("Continue shopping")}</Link></div>}
-    </div>
+      {products.length ? <div className="grid grid--3">{products.map((p) => <ProductCard key={p.id} product={p} />)}</div> : <div className="empty"><p>{t("Nothing saved yet. Tap the heart on a product to keep it here.")}</p><Link href="/products" className="btn btn--gold">{t("Continue shopping")}</Link></div>}
+    </AccountShell>
   );
 }

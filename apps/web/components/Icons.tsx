@@ -55,3 +55,15 @@ export const SoundIcon = ({ size, on }: P & { on: boolean }) => (
 export const PlayIcon = ({ size, playing }: P & { playing: boolean }) => (
   <svg {...svg(size)}>{playing ? <path d="M8.500 6v12M15.500 6v12" /> : <path d="M8 5.500v13l10-6.500L8 5.500Z" />}</svg>
 );
+export const GlobeIcon = ({ size }: P) => (
+  <svg {...svg(size)}><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c3 3 3.800 6 3.800 9S15 18 12 21c-3-3-3.800-6-3.800-9S9 6 12 3Z" /></svg>
+);
+export const PhoneIcon = ({ size }: P) => (
+  <svg {...svg(size)}><path d="M5 4h4l1.500 5-2.300 1.600a12 12 0 0 0 5.200 5.200L15 13.500l5 1.500v4a1.500 1.500 0 0 1-1.600 1.500C10.500 20 4 13.500 3.500 5.600A1.500 1.500 0 0 1 5 4Z" /></svg>
+);
+export const StoreIcon = ({ size }: P) => (
+  <svg {...svg(size)}><path d="M4 10v10h16V10M3 10l2-6h14l2 6a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0ZM10 20v-5h4v5" /></svg>
+);
+export const BoxIcon = ({ size }: P) => (
+  <svg {...svg(size)}><path d="m12 3 8.500 4.500v9L12 21l-8.500-4.500v-9L12 3ZM3.500 7.500 12 12l8.500-4.500M12 12v9" /></svg>
+);

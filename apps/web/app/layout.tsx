@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { BackBar } from "@/components/BackBar";
 import { Footer } from "@/components/Footer";
 import { Header } from "@/components/Header";
 import { LangProvider } from "@/components/I18n";
@@ -26,6 +27,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <body>
         <LangProvider lang={lang}>
           <Header />
+          <BackBar />
           <main>{children}</main>
           <Footer />
           <TabBar count={summary.itemCount} dealer={buyer === "DEALER"} />

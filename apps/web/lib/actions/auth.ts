@@ -1,7 +1,7 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { prisma } from "@imerbela/db";
 import { checkPassword, hashPassword, normalizeEmail, normalizePhone, OtpError, parseIdentifier, requestOtp, verifyOtp } from "@imerbela/auth";
 import { CART_COOKIE, mergeCartOnLogin } from "@imerbela/orders";
@@ -15,7 +15,8 @@ async function finishLogin(customerId: number, next: string): Promise<never> {
   await startCustomerSession(customerId);
   const { role } = await prisma.customer.findUniqueOrThrow({ where: { id: customerId } });
   await setCartToken(await mergeCartOnLogin(await getCartToken(), customerId, role));
-  redirect(next);
+  // Replace, so the back button skips the sign-in page
+  redirect(next, RedirectType.replace);
 }
 
 export async function passwordLoginAction(_prev: AuthState, form: FormData): Promise<AuthState> {

@@ -1,7 +1,7 @@
 "use server";
 
 import { revalidatePath } from "next/cache";
-import { redirect } from "next/navigation";
+import { redirect, RedirectType } from "next/navigation";
 import { normalizeEmail, normalizePhone } from "@imerbela/auth";
 import { CheckoutError, isEmirate, orderKey, placeOrder } from "@imerbela/orders";
 import { getCartToken } from "../cart";
@@ -40,5 +40,5 @@ export async function placeOrderAction(_prev: CheckoutState, form: FormData): Pr
     return { error: "Something went wrong. Please try again." };
   }
   revalidatePath("/", "layout");
-  redirect(url);
+  redirect(url, RedirectType.replace);
 }
