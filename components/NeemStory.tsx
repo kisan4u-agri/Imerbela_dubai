@@ -27,19 +27,28 @@ export function NeemStory() {
     const box = track.current!, pin = stage.current!;
     const steps = [...pin.querySelectorAll<HTMLElement>("li")];
     const last = steps.length - 1;
-    let now = -1, frame = 0, before = 0;
+    let now = -1, frame = 0, before = 0, moved = 0, seen = -1, down = true;
+    let rest: number | null = null;
     const target = () => {
       const room = box.offsetHeight - pin.offsetHeight;
       const top = parseFloat(getComputedStyle(pin).top) || 0;
       return room > 0 ? Math.min(1, Math.max(0, (top - box.getBoundingClientRect().top) / room)) * last : 0;
     };
     const draw = (time: number) => {
-      const goal = target();
+      const raw = target();
+      if (raw !== seen) {
+        // Scrolling again: stay on the step it settled on while the page catches up with it, otherwise follow
+        if (rest !== null && (rest - raw) * (raw - seen) <= 0) rest = null;
+        down = raw > seen;
+        seen = raw;
+        moved = time;
+      } else if (time - moved > 220) rest ??= down ? Math.floor(raw + 0.75) : Math.ceil(raw - 0.75); // stopped: finish the change the way it was going, never rest halfway
+      const goal = rest ?? raw;
       // Follow the scroll position softly, so a mouse wheel's jumps turn into one even movement
       const dt = before ? Math.min(50, time - before) : 16;
       before = time;
       now = now < 0 ? goal : now + (goal - now) * (1 - Math.exp(-dt / 130));
-      const done = Math.abs(goal - now) < 0.001;
+      const done = rest !== null && Math.abs(goal - now) < 0.001;
       if (done) now = goal;
       const step = Math.min(last, Math.floor(now));
       const at = step + ease((now - step - 0.12) / 0.76);
