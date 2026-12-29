@@ -58,10 +58,10 @@ async function checkout(page, method) {
     await guest.goto(`${WEB}/products/neem-shampoo`);
     await guest.locator(".buybar").getByRole("button", { name: /Increase/ }).click();
     await guest.locator(".buybar .btn").click();
-    await guest.getByText("Added to your cart.").locator("visible=true").waitFor();
+    await guest.getByText("Added to your bag.").locator("visible=true").waitFor();
     await guest.goto(`${WEB}/products/red-heat-with-free-nabuz`);
     await guest.locator(".buybar .btn").click();
-    await guest.getByText("Added to your cart.").locator("visible=true").waitFor();
+    await guest.getByText("Added to your bag.").locator("visible=true").waitFor();
     await guest.goto(`${WEB}/cart`);
     await guest.getByText("AED 177.00").first().waitFor(); // 2 x 59 + 39 + 20 delivery
     const id = await checkout(guest, "COD");
@@ -115,7 +115,7 @@ async function checkout(page, method) {
     const src = await dealer.content(); assert.match(src, /Red Heat Pain Relief Oil 20 ml/); assert.ok(!/Hair Care Kit/.test(src), "customer-only product shown to a dealer");
     await dealer.locator('input[aria-label*="Shampoo, 300 ml, case of 12"]').fill("3");
     await dealer.getByText("3 packs, AED 1,296.00").waitFor();
-    await dealer.getByRole("button", { name: "Add all to cart" }).click(); await dealer.waitForURL(/\/cart/);
+    await dealer.getByRole("button", { name: "Add all to bag" }).click(); await dealer.waitForURL(/\/cart/);
     const dId = await checkout(dealer, "BANK_TRANSFER"); await dealer.getByText("Waiting for your transfer").waitFor();
     assert.equal(await stock("NSH-300-D12"), packs - 3);
     await admin.goto(`${ADMIN}/orders/${dId}`); await admin.getByRole("button", { name: "Transfer received, confirm order" }).click(); await admin.getByText("Order marked confirmed").waitFor();
@@ -130,12 +130,27 @@ async function checkout(page, method) {
     assert.ok(!DEALER_WORDS.test(await (await dealer.goto(`${WEB}/products/neem-shampoo`)).text()));
     step("a suspended dealer loses dealer prices at once");
 
+    // Home page: video, wishlist, texts and stores managed in the admin
+    const h = await ctx();
+    await h.goto(WEB); await h.waitForFunction(() => { const v = document.querySelector(".hero video"); return v && v.currentTime > 0.3 && !v.paused && v.muted; });
+    await h.locator(".apothecary .wish").first().click(); await h.locator('.apothecary .wish[aria-pressed="true"]').first().waitFor(); await h.locator(".iconlink b").waitFor();
+    await h.goto(`${WEB}/wishlist`); assert.equal(await h.locator(".card").count(), 1);
+    const headline = async (text) => { await admin.goto(`${ADMIN}/settings/home`); const old = await admin.inputValue('[name="hero-title"]'); await admin.fill('[name="hero-title"]', text); await admin.getByRole("button", { name: "Save home page" }).click(); await admin.getByText("Home page saved.").waitFor(); return old; };
+    const old = await headline("A test headline");
+    try { await h.goto(WEB); await h.getByRole("heading", { name: "A test headline" }).waitFor(); await h.locator(".hero video[src]").waitFor({ state: "attached" }); } finally { await headline(old); }
+    const store = `Test Store ${Date.now()}`;
+    await admin.goto(`${ADMIN}/stores`); const add = admin.locator("section", { has: admin.getByRole("heading", { name: "Add a store" }) });
+    await add.locator('[name="name"]').fill(store); await add.locator('[name="area"]').fill("Deira"); await add.getByRole("button", { name: "Add store" }).click(); await admin.getByText("Store added.").waitFor();
+    await h.goto(WEB); await h.getByRole("heading", { name: store }).waitFor();
+    admin.once("dialog", (d) => d.accept()); await admin.getByText(store).click(); await admin.locator("details[open]").getByRole("button", { name: "Delete" }).click(); await admin.getByText("Store deleted.").waitFor();
+    step("video plays, wishlist, headline and stores change from the admin");
+
     // Seeded logins, Arabic
     const c = await ctx(phone); await signIn(c, "customer"); assert.ok(!(await c.content()).includes("order sheet"));
     const d = await ctx(phone); await signIn(d, "dealer"); await d.goto(`${WEB}/products/neem-shampoo`); await d.getByText("Dealer price").locator("visible=true").waitFor();
-    await c.goto(WEB); await c.getByRole("button", { name: "العربية" }).locator("visible=true").click(); await c.locator('html[dir="rtl"]').waitFor();
+    await c.goto(WEB); await c.getByRole("button", { name: "Menu", exact: true }).click(); await c.getByRole("button", { name: "العربية" }).locator("visible=true").click(); await c.locator('html[dir="rtl"]').waitFor();
     step("customer and dealer logins, Arabic runs right to left");
-    for (const p of ["/", "/orders", "/products", "/products/2", "/products/new", "/inventory", "/customers", "/dealers", "/messages", "/settings", "/settings/pages", "/settings/categories"]) assert.equal((await admin.goto(ADMIN + p)).status(), 200, p);
+    for (const p of ["/", "/orders", "/products", "/products/2", "/products/new", "/inventory", "/customers", "/dealers", "/messages", "/settings", "/settings/pages", "/settings/categories", "/settings/home", "/stores"]) assert.equal((await admin.goto(ADMIN + p)).status(), 200, p);
     step("every admin page opens");
   } catch (e) {
     console.error(e); process.exitCode = 1;

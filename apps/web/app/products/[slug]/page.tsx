@@ -6,6 +6,7 @@ import { ProductView } from "@/components/ProductView";
 import { getProduct, listProducts } from "@/lib/catalog";
 import { pick } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
+import { getWishlist } from "@/lib/wishlist";
 import { getBuyer } from "@/lib/session";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -30,6 +31,8 @@ export default async function ProductPage({ params }: Props) {
         tagline={pick(lang, p.tagline ?? "", p.taglineAr)}
         optionName={p.optionNames[0] ?? null}
         images={images}
+        productId={p.id}
+        saved={(await getWishlist()).includes(p.id)}
         dealer={buyer === "DEALER"}
         variants={p.variants.map((v) => ({
           id: v.id, title: v.title, price: v.price, was: v.compareAtPrice, units: v.unitsPerPack, min: v.minOrderQty, max: purchasableQty(v, buyer), image: v.image?.url ?? null,

@@ -30,7 +30,16 @@ Emails and login codes are printed in the terminal until SMTP is set in `.env`.
 - A dealer applies at `/dealer/apply` with a trade licence. Approving in the admin turns on dealer packs and prices at once; suspending turns them off.
 - Licences are stored in `PRIVATE_DIR` and only open for signed-in admins.
 
+## Home page and theme
+
+- Settings > Home page in the admin changes the video, its stills, the texts in both languages, the four cards and the "How we started" block. Code defaults are in `packages/orders/src/home.ts`, files in `storage/media/site`.
+- Hero video: mp4 (H.264), 1920x1080 for desktop and 1080x1920 for phones, best under 10 MB, 40 MB at most. A sound button appears when the file has sound.
+- Stores in the admin fills the "Find us near you" row. With no visible store the row is hidden.
+- Colours, fonts and every page style are in `apps/web/app/globals.css`; change the variables at the top.
+
 ## Before going live
+
+- The home page video is a stand-in and the stores are samples.
 
 - The AED prices in `packages/db/scripts/catalogue.ts` are placeholders.
 - Set the TRN, legal name, bank details and delivery fees in Settings, and write the policy pages.

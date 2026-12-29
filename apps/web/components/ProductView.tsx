@@ -5,15 +5,16 @@ import { addToCartAction, type CartActionState } from "@/lib/actions/cart";
 import { packName, percentOff, price } from "@/lib/format";
 import { useI18n } from "./I18n";
 import Link from "next/link";
+import { WishButton } from "./WishButton";
 
 export type ViewVariant = {
   id: number; title: string; price: number; was: number | null; units: number; min: number; max: number; image: string | null;
   includes: { title: string; detail: string; quantity: number; free: boolean }[];
 };
-type Props = { title: string; tagline: string; optionName: string | null; images: string[]; variants: ViewVariant[]; dealer: boolean; children: React.ReactNode };
+type Props = { title: string; tagline: string; optionName: string | null; images: string[]; variants: ViewVariant[]; productId: number; saved: boolean; dealer: boolean; children: React.ReactNode };
 
 /** Product page top. One state, two layouts: thumbnails and a side panel on desktop, a swipe gallery and a fixed buy bar on phones. */
-export function ProductView({ title, tagline, optionName, images, variants, dealer, children }: Props) {
+export function ProductView({ title, tagline, optionName, images, variants, productId, saved, dealer, children }: Props) {
   const { lang, t } = useI18n();
   const first = variants.find((v) => v.max >= v.min) ?? variants[0];
   const [v, setV] = useState(first);
@@ -40,7 +41,7 @@ export function ProductView({ title, tagline, optionName, images, variants, deal
   const heading = (
     <>
       {dealer && <span className="chip chip--dealer">{t("Dealer price")}</span>}
-      <h1>{title}</h1>
+      <div className="pdp__title"><h1>{title}</h1><WishButton productId={productId} saved={saved} title={title} /></div>
       <p className="muted">{tagline}</p>
       <p className="pdp__price">
         <b>{price(v.price, lang)}</b>
@@ -81,7 +82,7 @@ export function ProductView({ title, tagline, optionName, images, variants, deal
       <input type="hidden" name="quantity" value={qty} />
     </>
   );
-  const status = state && <p role="status" className={state.ok ? "notice" : "notice notice--error"}>{t(state.message)} {state.ok && <Link href="/cart">{t("View cart")}</Link>}</p>;
+  const status = state && <p role="status" className={state.ok ? "notice" : "notice notice--error"}>{t(state.message)} {state.ok && <Link href="/cart">{t("View bag")}</Link>}</p>;
 
   return (
     <>
@@ -97,7 +98,7 @@ export function ProductView({ title, tagline, optionName, images, variants, deal
           {v.min > 1 && <p className="small">{t("Minimum order: {n}", { n: v.min })}</p>}
           <form action={action} className="pdp__buy">
             {hidden}{stepper}
-            <button className="btn btn--gold" disabled={soldOut || pending}>{soldOut ? t("Sold out") : pending ? t("Adding…") : t("Add to cart")}</button>
+            <button className="btn btn--gold" disabled={soldOut || pending}>{soldOut ? t("Sold out") : pending ? t("Adding…") : t("Add to bag")}</button>
             <button className="btn btn--line" name="buyNow" value="1" disabled={soldOut || pending}>{t("Buy now")}</button>
           </form>
           {status}
@@ -118,7 +119,7 @@ export function ProductView({ title, tagline, optionName, images, variants, deal
         </div>
         <form action={action} className="buybar">
           {hidden}{stepper}
-          <button className="btn btn--gold" disabled={soldOut || pending}>{soldOut ? t("Sold out") : pending ? t("Adding…") : `${t("Add to cart")} · ${price(v.price * qty, lang)}`}</button>
+          <button className="btn btn--gold" disabled={soldOut || pending}>{soldOut ? t("Sold out") : pending ? t("Adding…") : `${t("Add to bag")} · ${price(v.price * qty, lang)}`}</button>
         </form>
       </div>
     </>

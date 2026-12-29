@@ -22,7 +22,7 @@ export default async function DealerPage() {
             <Link href={cta.href} className="btn btn--gold">{t(cta.label)}</Link>
             {!customer && <p className="small">{t("Already a dealer?")} <Link href="/account/login?next=/dealer/order">{t("Sign in")}</Link></p>}
           </div>
-          <img src="/media/products/red-heat-20-x6.webp" alt="" />
+          <img src="/media/products/red-heat-20-x6-cut.webp" alt="" />
         </div>
       </section>
       <section className="wrap section points">{points.map(([h, p]) => <div key={h}><h2>{t(h)}</h2><p className="muted">{t(p)}</p></div>)}</section>

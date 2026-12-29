@@ -500,6 +500,23 @@ model Setting {
 }
 
 /// Messages from the Contact form, read in the admin panel.
+/// Shops that sell Imerbela, shown on the home page.
+model Store {
+  id          Int      @id @default(autoincrement())
+  name        String
+  nameAr      String?
+  emirateCode String
+  area        String
+  address     String?
+  phone       String?
+  mapUrl      String?
+  image       String?
+  sortOrder   Int      @default(0)
+  isVisible   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
 model ContactMessage {
   id        Int      @id @default(autoincrement())
   name      String

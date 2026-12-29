@@ -39,7 +39,7 @@ export function OrderSheet({ rows }: { rows: SheetRow[] }) {
       </table>
       <div className="sheet__bar">
         {state && !state.ok ? <p className="error" role="alert">{t(state.message)}</p> : <p aria-live="polite">{t("{n} packs, {x}", { n: packs, x: price(total, lang) })}</p>}
-        <button className="btn btn--gold" disabled={pending}>{pending ? t("Adding…") : t("Add all to cart")}</button>
+        <button className="btn btn--gold" disabled={pending}>{pending ? t("Adding…") : t("Add all to bag")}</button>
       </div>
     </form>
   );

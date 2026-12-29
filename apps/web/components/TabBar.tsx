@@ -14,7 +14,7 @@ export function TabBar({ count, dealer }: { count: number; dealer: boolean }) {
     { href: "/", label: "Home", Icon: HomeIcon },
     { href: "/products", label: "Shop", Icon: GridIcon },
     ...(dealer ? [{ href: "/dealer/order", label: "Order sheet", Icon: SheetIcon }] : []),
-    { href: "/cart", label: "Cart", Icon: BagIcon },
+    { href: "/cart", label: "Bag", Icon: BagIcon },
     { href: "/account", label: "Account", Icon: UserIcon },
   ];
   return (
@@ -23,7 +23,7 @@ export function TabBar({ count, dealer }: { count: number; dealer: boolean }) {
         const on = href === "/" ? path === "/" : path.startsWith(href);
         return (
           <Link key={href} href={href} aria-current={on ? "page" : undefined}>
-            <span className="bag"><Icon />{label === "Cart" && count > 0 && <b>{count}</b>}</span>
+            <span className="bag"><Icon />{label === "Bag" && count > 0 && <b>{count}</b>}</span>
             {t(label)}
           </Link>
         );

@@ -11,8 +11,8 @@ export function AddButton({ variantId, disabled, label }: { variantId: number; d
   return (
     <form action={action}>
       <input type="hidden" name="variantId" value={variantId} />
-      <button className="btn btn--line btn--block" disabled={disabled || pending} aria-label={`${t("Add to cart")}: ${label}`}>
-        {disabled ? t("Sold out") : pending ? t("Adding…") : t("Add to cart")}
+      <button className="btn btn--gold btn--block" disabled={disabled || pending} aria-label={`${t("Add to bag")}: ${label}`}>
+        {disabled ? t("Sold out") : pending ? t("Adding…") : t("Add to bag")}
       </button>
       <span role="status" className={state && !state.ok ? "error" : "ok"}>{state && t(state.message)}</span>
     </form>

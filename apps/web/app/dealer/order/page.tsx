@@ -19,7 +19,7 @@ export default async function OrderSheetPage() {
   return (
     <div className="wrap section">
       <h1>{t("Order sheet")}</h1>
-      <p className="muted">{t("Type the packs you need, then add them all to your cart.")}</p>
+      <p className="muted">{t("Type the packs you need, then add them all to your bag.")}</p>
       <OrderSheet rows={rows} />
     </div>
   );

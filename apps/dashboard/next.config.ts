@@ -5,8 +5,8 @@ const nextConfig: NextConfig = {
   devIndicators: false,
   transpilePackages: ["@imerbela/db", "@imerbela/orders", "@imerbela/auth"],
   serverExternalPackages: ["@prisma/client", "nodemailer"],
-  // Product photos: up to 8 MB each, a few at a time
-  experimental: { serverActions: { bodySizeLimit: "40mb" } },
+  // Product photos up to 8 MB each, home page videos up to 40 MB each
+  experimental: { serverActions: { bodySizeLimit: "120mb" } },
 };
 
 export default nextConfig;

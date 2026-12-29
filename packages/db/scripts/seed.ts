@@ -4,7 +4,7 @@
  *   pnpm db:seed --reset    wipes products, carts and orders first (never use on a live shop)
  */
 import { PrismaClient } from "@prisma/client";
-import { CATEGORIES, PRODUCTS, type SeedProduct, type SeedVariant } from "./catalogue";
+import { CATEGORIES, PRODUCTS, SAMPLE_STORES, type SeedProduct, type SeedVariant } from "./catalogue";
 
 const prisma = new PrismaClient();
 const fils = (aed: number) => Math.round(aed * 100);
@@ -40,13 +40,22 @@ async function createProduct(p: SeedProduct, sortOrder: number, categoryIds: Map
   for (const [n, v] of p.dealer.entries()) await add(v, "DEALER", n);
 }
 
+/** Product photos on a peach background were replaced by cut-outs that sit on the light green theme. Safe to run again. */
+async function useCutOuts() {
+  for (const url of new Set(PRODUCTS.flatMap((p) => p.images).filter((n) => n.endsWith("-cut")).map(img))) {
+    await prisma.productImage.updateMany({ where: { url: url.replace("-cut.webp", ".webp") }, data: { url } });
+  }
+}
+
 async function main() {
+  if (!(await prisma.store.count())) await prisma.store.createMany({ data: SAMPLE_STORES.map((s, n) => ({ ...s, sortOrder: n + 1 })) });
+  await useCutOuts();
   if (process.argv.includes("--reset")) {
     await prisma.$transaction([
       prisma.order.deleteMany(), prisma.cart.deleteMany(), prisma.comboComponent.deleteMany(), prisma.product.deleteMany(), prisma.category.deleteMany(),
     ]);
   } else if (await prisma.product.count()) {
-    console.log("The catalogue is already there, nothing changed. Use --reset to start again.");
+    console.log("The products are already there, so no products were added. Use --reset to start again.");
     return;
   }
   const categoryIds = new Map<string, number>();

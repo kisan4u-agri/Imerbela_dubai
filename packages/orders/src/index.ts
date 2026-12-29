@@ -13,3 +13,4 @@ export * from "./order-key";
 export * from "./media";
 export * from "./pages";
 export * from "./invoice";
+export * from "./home";

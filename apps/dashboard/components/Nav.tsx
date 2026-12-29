@@ -8,7 +8,7 @@ const GROUPS = [
   { title: "Sales", links: [{ href: "/", label: "Overview" }, { href: "/orders", label: "Orders" }] },
   { title: "Catalogue", links: [{ href: "/products", label: "Products" }, { href: "/inventory", label: "Inventory" }] },
   { title: "People", links: [{ href: "/dealers", label: "Dealers" }, { href: "/customers", label: "Customers" }, { href: "/messages", label: "Messages" }] },
-  { title: "Store", links: [{ href: "/settings", label: "Settings" }] },
+  { title: "Store", links: [{ href: "/stores", label: "Stores" }, { href: "/settings", label: "Settings" }] },
 ];
 
 export function Nav({ name, storefrontUrl, logout, counts }: { name: string; storefrontUrl: string; logout: () => Promise<void>; counts: Record<string, number> }) {
@@ -18,7 +18,7 @@ export function Nav({ name, storefrontUrl, logout, counts }: { name: string; sto
   return (
     <aside className={`sidebar ${open ? "is-open" : ""}`}>
       <div className="sidebar__top">
-        <Link href="/" className="brand"><img src="/imerbela-logo.webp" alt="Imerbela" /> <small>admin</small></Link>
+        <Link href="/" className="brand"><img src="/logo.svg" alt="Imerbela" /> <small>admin</small></Link>
         <button className="sidebar__toggle" onClick={() => setOpen(!open)} aria-label="Menu">☰</button>
       </div>
       <nav onClick={() => setOpen(false)}>

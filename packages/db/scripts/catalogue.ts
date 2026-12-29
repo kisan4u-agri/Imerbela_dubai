@@ -30,7 +30,7 @@ const RED_HEAT = {
 
 const organicShampoo = (slug: string, sku: string, title: string, titleAr: string, tagline: string, taglineAr: string, intro: string, introAr: string, points: string[], pointsAr: string[]): SeedProduct => ({
   slug, title, titleAr, tagline, taglineAr, intro, introAr, points, pointsAr,
-  categories: ["hair-care"], audience: "BOTH", status: "DRAFT", option: "Pack", tags: ["organic", "shampoo"], images: [slug],
+  categories: ["hair-care"], audience: "BOTH", status: "DRAFT", option: "Pack", tags: ["organic", "shampoo"], images: [`${slug}-cut`],
   customer: [{ sku: `${sku}-C1`, title: "Single bottle", price: 49, stock: 0, grams: 350 }],
   dealer: [{ sku: `${sku}-D12`, title: "Case of 12", price: 348, stock: 0, units: 12 }],
 });
@@ -93,16 +93,16 @@ export const PRODUCTS: SeedProduct[] = [
     slug: "red-heat-60ml", title: "Red Heat Pain Relief Oil 60 ml", titleAr: "زيت ريد هيت لتخفيف الآلام 60 مل",
     tagline: "Warming oil for joints and muscles", taglineAr: "زيت دافئ للمفاصل والعضلات",
     categories: ["pain-relief"], audience: "BOTH", option: "Pack", tags: ["pain", "joint", "muscle", "back", "oil"], ...RED_HEAT,
-    images: ["red-heat-60", "red-heat-60-x3", "red-heat-uses", "red-heat-60-box"],
-    customer: [{ sku: "RH60-1", title: "Single", price: 39, stock: 150, grams: 120, image: "red-heat-60" }, { sku: "RH60-3", title: "Pack of 3", price: 105, was: 117, stock: 50, grams: 360, image: "red-heat-60-x3" }],
-    dealer: [{ sku: "RH60-D12", title: "Box of 12", price: 276, stock: 60, units: 12, image: "red-heat-60-x3" }, { sku: "RH60-D48", title: "Carton of 48", price: 1008, stock: 20, units: 48, image: "red-heat-60-x3" }],
+    images: ["red-heat-60-cut", "red-heat-60-x3-cut", "red-heat-uses", "red-heat-60-box"],
+    customer: [{ sku: "RH60-1", title: "Single", price: 39, stock: 150, grams: 120, image: "red-heat-60-cut" }, { sku: "RH60-3", title: "Pack of 3", price: 105, was: 117, stock: 50, grams: 360, image: "red-heat-60-x3-cut" }],
+    dealer: [{ sku: "RH60-D12", title: "Box of 12", price: 276, stock: 60, units: 12, image: "red-heat-60-x3-cut" }, { sku: "RH60-D48", title: "Carton of 48", price: 1008, stock: 20, units: 48, image: "red-heat-60-x3-cut" }],
   },
   {
     slug: "red-heat-with-free-nabuz", title: "Red Heat 60 ml + Free Nabuz", titleAr: "ريد هيت 60 مل + نابوز مجانًا",
     tagline: "Relief for body and nose", taglineAr: "راحة للجسم والأنف",
     categories: ["pain-relief", "wellness"], audience: "CUSTOMER_ONLY", tags: ["pain", "offer", "cold"], ...RED_HEAT,
     intro: "Our 60 ml pain relief oil with a 6 ml Nabuz inhaler oil at no extra cost.", introAr: "زيت تخفيف الآلام 60 مل مع زيت نابوز للاستنشاق 6 مل دون تكلفة إضافية.",
-    images: ["red-heat-60", "nabuz-1"],
+    images: ["red-heat-60-cut", "nabuz-1-cut"],
     customer: [{ sku: "RH60-NBZ", title: "Default", price: 39, stock: 0, grams: 140, contains: [["RH60-1", 1], ["NBZ-1", 1, true]] }],
     dealer: [],
   },
@@ -110,9 +110,9 @@ export const PRODUCTS: SeedProduct[] = [
     slug: "red-heat-20ml", title: "Red Heat Pain Relief Oil 20 ml", titleAr: "زيت ريد هيت لتخفيف الآلام 20 مل",
     tagline: "Travel size for the counter", taglineAr: "حجم السفر لواجهة المتجر",
     categories: ["pain-relief"], audience: "DEALER_ONLY", option: "Pack", tags: ["pain", "travel", "counter"], ...RED_HEAT,
-    images: ["red-heat-20-x2", "red-heat-20-x6", "red-heat-20-bottle", "red-heat-20-box"],
+    images: ["red-heat-20-x2-cut", "red-heat-20-x6-cut", "red-heat-20-bottle-cut", "red-heat-20-box"],
     customer: [],
-    dealer: [{ sku: "RH20-D24", title: "Counter box of 24", price: 264, stock: 50, units: 24, image: "red-heat-20-x6" }, { sku: "RH20-D96", title: "Carton of 96", price: 960, stock: 15, units: 96, image: "red-heat-20-x6" }],
+    dealer: [{ sku: "RH20-D24", title: "Counter box of 24", price: 264, stock: 50, units: 24, image: "red-heat-20-x6-cut" }, { sku: "RH20-D96", title: "Carton of 96", price: 960, stock: 15, units: 96, image: "red-heat-20-x6-cut" }],
   },
   {
     slug: "nabuz", title: "Nabuz Herbal Inhaler Oil", titleAr: "زيت نابوز العشبي للاستنشاق",
@@ -121,12 +121,12 @@ export const PRODUCTS: SeedProduct[] = [
     intro: "A pocket-size ayurvedic oil you breathe in for a stuffy nose, a cold, headache or a stressful day.", introAr: "زيت أيورفيدي بحجم الجيب تستنشقه عند انسداد الأنف أو الزكام أو الصداع أو في يوم مرهق.",
     points: ["6 ml bottles that fit any pocket", "Fresh, pleasant scent", "For external use only, from 2 years of age"], pointsAr: ["عبوات 6 مل تناسب الجيب", "رائحة منعشة ولطيفة", "للاستعمال الخارجي فقط، من عمر سنتين"],
     howTo: "Rub a drop between thumb and finger and breathe in, or rub onto the chest. Avoid the eyes.", howToAr: "افرك قطرة بين الإبهام والسبابة واستنشق، أو دلّك بها الصدر. تجنّب العينين.",
-    images: ["nabuz-1", "nabuz-x4", "nabuz-x12", "nabuz-2", "nabuz-3"],
+    images: ["nabuz-1-cut", "nabuz-x4-cut", "nabuz-x12-cut", "nabuz-2", "nabuz-3"],
     customer: [
-      { sku: "NBZ-4", title: "Pack of 4", price: 35, stock: 90, grams: 60, image: "nabuz-x4" }, { sku: "NBZ-12", title: "Pack of 12", price: 89, was: 105, stock: 60, grams: 180, image: "nabuz-x12" },
+      { sku: "NBZ-4", title: "Pack of 4", price: 35, stock: 90, grams: 60, image: "nabuz-x4-cut" }, { sku: "NBZ-12", title: "Pack of 12", price: 89, was: 105, stock: 60, grams: 180, image: "nabuz-x12-cut" },
       { sku: "NBZ-1", title: "Single 6 ml (free gift)", price: 0, stock: 200, hidden: true },
     ],
-    dealer: [{ sku: "NBZ-D48", title: "Box of 48", price: 240, stock: 40, units: 48, image: "nabuz-x12" }, { sku: "NBZ-D144", title: "Carton of 144", price: 648, stock: 15, units: 144, image: "nabuz-x12" }],
+    dealer: [{ sku: "NBZ-D48", title: "Box of 48", price: 240, stock: 40, units: 48, image: "nabuz-x12-cut" }, { sku: "NBZ-D144", title: "Carton of 144", price: 648, stock: 15, units: 144, image: "nabuz-x12-cut" }],
   },
   // Products that are drafts on imerbela.com too. Set them Active in the admin to start selling.
   organicShampoo("moringa-shampoo", "MOR", "Moringa Shampoo", "شامبو المورينجا", "Strength and shine", "قوة ولمعان", "Moringa seed extract, rich in amino acids, for stronger and shinier hair.", "خلاصة بذور المورينجا الغنية بالأحماض الأمينية لشعر أقوى وأكثر لمعانًا.", ["Moringa seed extract", "Adds shine and softness"], ["خلاصة بذور المورينجا", "يضيف لمعانًا ونعومة"]),
@@ -135,4 +135,12 @@ export const PRODUCTS: SeedProduct[] = [
   organicShampoo("fenugreek-shampoo", "FEN", "Fenugreek Shampoo", "شامبو الحلبة", "For dandruff", "للقشرة", "Fenugreek and black seed extracts for flakes, itch and a dry scalp.", "خلاصة الحلبة والحبة السوداء للقشرة والحكة وجفاف الفروة.", ["Fenugreek and black seed", "For a flaky, dry scalp"], ["الحلبة والحبة السوداء", "لفروة جافة ومتقشّرة"]),
   organicShampoo("argania-conditioner", "ARG", "Argania Conditioner", "بلسم الأركان", "Repair and nourishment", "ترميم وتغذية", "Argan kernel oil and keratin protein to smooth and repair damaged hair.", "زيت الأركان وبروتين الكيراتين لتنعيم الشعر التالف وترميمه.", ["Argan oil and keratin protein", "Smooths damaged lengths"], ["زيت الأركان وبروتين الكيراتين", "ينعّم الأطراف التالفة"]),
   { ...organicShampoo("sandalwood-facewash", "SAN", "Sandalwood Face Wash", "غسول الوجه بالصندل", "Gentle daily cleanse", "تنظيف يومي لطيف", "Sandalwood extract lifts oil and dirt without drying the skin.", "خلاصة الصندل تزيل الدهون والأوساخ دون تجفيف البشرة.", ["Sandalwood extract", "For daily use"], ["خلاصة الصندل", "للاستخدام اليومي"]), categories: ["skin-care"], tags: ["organic", "face"] },
+];
+
+/** Stand-ins so the home page section can be seen. Replace them in the admin under Stores. */
+export const SAMPLE_STORES = [
+  { name: "Sample pharmacy", nameAr: "صيدلية تجريبية", emirateCode: "DXB", area: "Deira" },
+  { name: "Sample salon", nameAr: "صالون تجريبي", emirateCode: "DXB", area: "Jumeirah" },
+  { name: "Sample beauty store", nameAr: "متجر تجميل تجريبي", emirateCode: "AUH", area: "Al Reem Island" },
+  { name: "Sample supermarket", nameAr: "سوبرماركت تجريبي", emirateCode: "SHJ", area: "Al Majaz" },
 ];

@@ -6,17 +6,17 @@ import { packName, pick, price } from "@/lib/format";
 import { getI18n } from "@/lib/i18n";
 
 export async function generateMetadata() {
-  return { title: (await getI18n()).t("Your cart") };
+  return { title: (await getI18n()).t("Your bag") };
 }
 
 export default async function CartPage() {
   const [{ lang, t }, { summary }] = await Promise.all([getI18n(), getCartSummary()]);
   if (!summary.lines.length) {
-    return <div className="wrap section empty"><h1>{t("Your cart")}</h1><p>{t("Your cart is empty.")}</p><Link href="/products" className="btn btn--gold">{t("Continue shopping")}</Link></div>;
+    return <div className="wrap section empty"><h1>{t("Your bag")}</h1><p>{t("Your bag is empty.")}</p><Link href="/products" className="btn btn--gold">{t("Continue shopping")}</Link></div>;
   }
   return (
     <div className="wrap section">
-      <h1>{t("Your cart")}</h1>
+      <h1>{t("Your bag")}</h1>
       <div className="split">
         <ul className="lines">
           {summary.lines.map((l) => (

@@ -20,11 +20,11 @@ export type ProductCardData = Prisma.ProductGetPayload<{ include: ReturnType<typ
 
 /** "Shop by need" filters, matched on product tags. */
 export const NEEDS = [
-  { slug: "dandruff", label: "Dandruff", image: "/media/products/neem-shampoo-300.webp", tone: "stone" },
-  { slug: "hair-fall", label: "Hair fall", image: "/media/products/neem-serum-2.webp", tone: "stone" },
-  { slug: "frizz", label: "Dry, frizzy hair", image: "/media/products/neem-conditioner-300.webp", tone: "stone" },
-  { slug: "pain", label: "Joints and muscles", image: "/media/products/red-heat-60.webp", tone: "peach" },
-  { slug: "cold", label: "Cold and headache", image: "/media/products/nabuz-1.webp", tone: "peach" },
+  { slug: "dandruff", label: "Dandruff" },
+  { slug: "hair-fall", label: "Hair fall" },
+  { slug: "frizz", label: "Dry, frizzy hair" },
+  { slug: "pain", label: "Joints and muscles" },
+  { slug: "cold", label: "Cold and headache" },
 ] as const;
 
 export const SORTS = [

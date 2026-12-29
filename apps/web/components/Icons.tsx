@@ -43,3 +43,15 @@ export const GridIcon = ({ size }: P) => (
 export const SheetIcon = ({ size }: P) => (
   <svg {...svg(size)}><path d="M5 3h14v18H5zM9 8h6M9 12h6M9 16h4" /></svg>
 );
+export const HeartIcon = ({ size, filled }: P & { filled?: boolean }) => (
+  <svg {...svg(size)} fill={filled ? "currentColor" : "none"}><path d="M12 20s-7.5-4.6-9-9.4C1.900 7 4.300 4.500 7.200 4.500c2 0 3.700 1.100 4.800 3 1.100-1.900 2.800-3 4.800-3 2.900 0 5.300 2.500 4.200 6.100C19.500 15.400 12 20 12 20Z" /></svg>
+);
+export const PinIcon = ({ size }: P) => (
+  <svg {...svg(size)}><path d="M12 21s7-6.200 7-11.500A7 7 0 0 0 5 9.500C5 14.800 12 21 12 21Z" /><circle cx="12" cy="9.500" r="2.500" /></svg>
+);
+export const SoundIcon = ({ size, on }: P & { on: boolean }) => (
+  <svg {...svg(size)}><path d="M4 9.500v5h3.500L12 18.500v-13L7.500 9.500H4Z" />{on ? <path d="M15.500 9a4 4 0 0 1 0 6M18 6.500a8 8 0 0 1 0 11" /> : <path d="m16 10 4.500 4.500M20.500 10 16 14.500" />}</svg>
+);
+export const PlayIcon = ({ size, playing }: P & { playing: boolean }) => (
+  <svg {...svg(size)}>{playing ? <path d="M8.500 6v12M15.500 6v12" /> : <path d="M8 5.500v13l10-6.500L8 5.500Z" />}</svg>
+);

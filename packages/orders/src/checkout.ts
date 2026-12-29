@@ -69,11 +69,11 @@ export async function placeOrder(input: PlaceOrderInput) {
 
       const cart = await tx.cart.findUnique({ where: { token: input.cartToken }, include: cartInclude });
       const items = (cart?.items ?? []).filter((i) => i.variant.audience === variantAudienceFor(buyer));
-      if (!cart || !items.length) throw new CheckoutError("Your cart is empty.");
+      if (!cart || !items.length) throw new CheckoutError("Your bag is empty.");
       for (const { variant: v, quantity } of items) {
-        if (!canBuy(v, buyer)) throw new CheckoutError(`${v.product.title} is no longer available. Please remove it from your cart.`);
+        if (!canBuy(v, buyer)) throw new CheckoutError(`${v.product.title} is no longer available. Please remove it from your bag.`);
         if (quantity < v.minOrderQty) throw new CheckoutError(`${v.product.title}: the minimum order is ${v.minOrderQty}.`);
-        if (availableQty(v) < quantity) throw new CheckoutError(`Only ${availableQty(v)} of ${v.product.title} left in stock. Please update your cart.`);
+        if (availableQty(v) < quantity) throw new CheckoutError(`Only ${availableQty(v)} of ${v.product.title} left in stock. Please update your bag.`);
       }
 
       const subtotal = items.reduce((s, i) => s + i.variant.price * i.quantity, 0);
@@ -149,7 +149,7 @@ export async function placeOrder(input: PlaceOrderInput) {
       return order;
     })
     .catch((e) => {
-      if (e instanceof StockError) throw new CheckoutError("Sorry, one of your items just sold out. Please check your cart.");
+      if (e instanceof StockError) throw new CheckoutError("Sorry, one of your items just sold out. Please check your bag.");
       throw e;
     });
 

@@ -19,7 +19,7 @@ export async function addToCartAction(_prev: CartActionState, form: FormData): P
   }
   if (form.get("buyNow")) redirect("/checkout");
   revalidatePath("/", "layout");
-  return { ok: true, message: "Added to your cart." };
+  return { ok: true, message: "Added to your bag." };
 }
 
 /** Dealer order sheet: every field is named qty-<variantId>. */

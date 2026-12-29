@@ -12,7 +12,7 @@ export type CheckoutState = { error: string } | null;
 export async function placeOrderAction(_prev: CheckoutState, form: FormData): Promise<CheckoutState> {
   const customer = await getCustomer();
   const token = await getCartToken();
-  if (!token) return { error: "Your cart is empty." };
+  if (!token) return { error: "Your bag is empty." };
   const get = (k: string) => String(form.get(k) ?? "").trim().slice(0, 500);
   const email = normalizeEmail(get("email"));
   const phone = normalizePhone(get("phone"));

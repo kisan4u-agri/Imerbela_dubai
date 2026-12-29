@@ -12,7 +12,7 @@ export const metadata: Metadata = {
   description: "Neem seed kernel hair care, Red Heat pain relief oil and Nabuz. Cash on delivery across the UAE.",
 };
 
-export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#17120c" };
+export const viewport: Viewport = { width: "device-width", initialScale: 1, viewportFit: "cover", themeColor: "#12352a" };
 
 export default async function RootLayout({ children }: { children: React.ReactNode }) {
   const [lang, { summary, buyer }] = await Promise.all([getLang(), getCartSummary()]);
@@ -21,7 +21,7 @@ export default async function RootLayout({ children }: { children: React.ReactNo
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
-        <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Figtree:wght@400;500;600;700&family=Marcellus&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600&family=Figtree:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet" />
       </head>
       <body>
         <LangProvider lang={lang}>

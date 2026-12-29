@@ -12,7 +12,7 @@ export async function Footer() {
     <footer className="footer">
       <div className="wrap footer__grid">
         <div>
-          <img src="/imerbela-logo.webp" alt="Imerbela" loading="lazy" />
+          <span className="plate"><img src="/logo.svg" alt="Imerbela" /><small>Dubai · UAE</small></span>
           <p>{t("Neem hair care and ayurvedic relief oils, now in the UAE.")}</p>
           {store.email && <a href={`mailto:${store.email}`}>{store.email}</a>}
           {store.phone && <a href={`tel:${store.phone}`} dir="ltr">{store.phone}</a>}
